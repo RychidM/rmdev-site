@@ -10,6 +10,7 @@
   --bg-black-secondary : #171717;
   --white-10 : #333333;
   --divider-dark : #1e1e1e;
+  --selection-color: #4c2122;
 
   // Fonts
   --primary-font : "Fira Code", monospace;
@@ -21,6 +22,54 @@
   padding: 0;
   box-sizing: border-box;
   scroll-behavior: smooth;
+}
+
+::selection {
+  color: var(--white-color);
+  text-shadow: none;
+  background: var(--selection-color);
+}
+
+::-moz-selection {
+  color: var(--white-color);
+  text-shadow: none;
+  background: var(--selection-color);
+}
+
+::-webkit-selection {
+  color: var(--white-color);
+  text-shadow: none;
+  background: var(--selection-color);
+}
+
+a {
+  color: currentColor;
+  text-decoration: none;
+  outline: none;
+}
+
+p {
+  font-size: clamp(1rem, 12vw, 1.5rem);
+}
+
+a:hover, a:focus {
+  color: currentColor;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+
+
+body {
+  font-family: var(--primary-font), sans-serif;
+  color: var(--white-color);
+  background: var(--bg-black-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 .flex_center {
