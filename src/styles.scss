@@ -1,0 +1,41 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  // Colors
+  --primary-gold : #FFB405;
+  --black-color : #000000;
+  --white-color : #FFFFFF;
+  --bg-black-primary : #0d0d0d;
+  --bg-black-secondary : #171717;
+  --white-10 : rgba(255, 255, 255, 10);
+
+  // Fonts
+  --primary-font : 'Fira code', monospace;
+  --secondary-font : 'Montserrat', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+.flex_center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex_sb {
+  display: flex;
+  justify-content: space-between;
+}
+
+.absolute_center {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
