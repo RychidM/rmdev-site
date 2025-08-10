@@ -1,2 +1,27 @@
 <app-background/>
 <app-header/>
+<div class="hero-content">
+  <div class="name-section">
+
+    <div class="ft-name">
+      <h1 class="label">RICHARD</h1>
+      <div class="strike-through"></div>
+    </div>
+
+    <h1 class="ls-name">OPPONG</h1>
+  </div>
+  <div class="prof-section">
+    <h2 class="stroke-text">MOBILE && FRONTEND</h2>
+    <h2>DEVELOPER</h2>
+  </div>
+  <div class="links-section flex_sb">
+    @for (icon of icons; track $index) {
+      <fa-icon [icon]="icon"></fa-icon>
+    }
+  </div>
+  <div class="scroll-icon">
+    @for (icon of [1,2]; track $index) {
+      <fa-icon class="sc-icon" [icon]="arrowDown"></fa-icon>
+    }
+  </div>
+</div>
