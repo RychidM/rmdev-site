@@ -1,4 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
   // Colors
@@ -7,11 +8,12 @@
   --white-color : #FFFFFF;
   --bg-black-primary : #0d0d0d;
   --bg-black-secondary : #171717;
-  --white-10 : rgba(255, 255, 255, 10);
+  --white-10 : #333333;
+  --divider-dark : #1e1e1e;
 
   // Fonts
-  --primary-font : 'Fira code', monospace;
-  --secondary-font : 'Montserrat', sans-serif;
+  --primary-font : "Fira Code", monospace;
+  --secondary-font : "Montserrat", sans-serif;
 }
 
 * {

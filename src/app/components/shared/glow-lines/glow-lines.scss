@@ -1,0 +1,44 @@
+// Glow lines animating from top to bottom and vise versa
+.glow-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: space-between;
+  padding-inline: clamp(2rem, 12vw, 12rem);
+
+  p {
+    color: var(--white-color);
+  }
+
+  h1 {
+    color: var(--white-color);
+  }
+
+  .glow-line {
+    width: 1.5px;
+    height: 100vh;
+    background: var(--divider-dark);
+    display: flex;
+
+    .glow {
+      width: 100%;
+      height: 55px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 100%, rgba(255, 255, 255, 0) 100%);
+    }
+
+  }
+
+  .glow-line:nth-child(even) {
+    .glow {
+      rotate: 180deg;
+    }
+  }
+}
