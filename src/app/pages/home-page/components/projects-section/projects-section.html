@@ -1,0 +1,39 @@
+<section class="project-section flex_center">
+  <div class="bg-gradiant mv-back"></div>
+  <div class="bg-gradiant-top mv-back"></div>
+  <app-glow-lines/>
+  <div class="slide-control-side">
+    <div class="controller-container flex_center">
+      <div class="title">
+        <h1 class="label">LATEST</h1>
+        <h1 class="label-ls">PROJECTS</h1>
+      </div>
+      <div class="project-label-container">
+        @for (project of projects; track project.name) {
+          <div class="project-label">
+            <div class="label flex_sb">
+              <p>{{project.name}}</p>
+              <fa-icon [icon]="faChevronRight"></fa-icon>
+            </div>
+            <div [class.active]="!project.isSelected" class="strike-through"></div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-side flex_center">
+    <div class="slider-container">
+      <div appSliderAnimationDirective class="slider">
+        @for (project of projects; track project.name) {
+          <div class="card">
+            <div class="copy">
+              <img src="{{project.image}}" alt="project image">
+<!--              <h1>{{ project.name }}</h1>-->
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

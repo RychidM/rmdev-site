@@ -1,0 +1,138 @@
+.project-section {
+  position: relative;
+  height: 80vh;
+  width: 100vw;
+  overflow: hidden;
+  gap: 50px;
+
+
+  .slide-control-side {
+    width: 30vw;
+    height: 100%;
+    z-index: 999;
+
+    .controller-container {
+      height: 600px;
+      width: 100%;
+      flex-direction: column;
+      gap: 3rem;
+
+      .title {
+
+        .label-ls {
+          margin-left: 5rem;
+          -webkit-text-stroke: 1px var(--white-color);
+          color: transparent;
+        }
+
+        h1 {
+          font-size: 3rem;
+        }
+      }
+    }
+
+    .project-label-container {
+      width: 70%;
+      margin-inline: 5rem;
+
+      .project-label {
+        display: grid;
+        width: 100%;
+        height: 100%;
+        place-items: stretch;
+        align-items: center;
+
+        .label {
+          align-items: center;
+        }
+
+        .active {
+          width: 0;
+          opacity: 0;
+        }
+      }
+
+      .project-label > * {
+        grid-area: 1 / 1;
+      }
+    }
+  }
+
+  .slider-side {
+    width: 60vw;
+    height: 100%;
+    z-index: 999;
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      //background: slateblue;
+
+      .slider {
+        position: absolute;
+        top: 10vh;
+        height: 70%;
+        width: 100%;
+        overflow: hidden;
+        perspective: 200px ;
+        perspective-origin: 50% 100%;
+        //background: firebrick;
+
+        h1 {
+          //position: relative;
+          text-align: center;
+          font-family: var(--secondary-font), sans-serif;
+          font-size: 3vw;
+          font-weight: 300;
+
+        }
+
+        .card {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 70%;
+          height: 500px;
+          border-radius: 10px;
+          background: var(--black-color);
+          overflow: hidden;
+          transform: translate3d(-50%, -50%, 0);
+          //cursor: pointer;
+          transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+          img {
+            position: absolute;
+            opacity: 0.75;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            pointer-events: none;
+          }
+
+          .copy {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            cursor: pointer;
+          }
+        }
+
+        .card:hover {
+          //cursor: pointer;
+          scale: 2;
+          transform: translate3d(-50%, -50%, 0) scale(1.05) rotate(2deg);
+        }
+      }
+
+      .slider:hover {
+
+      }
+    }
+  }
+}

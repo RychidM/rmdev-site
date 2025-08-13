@@ -1,0 +1,13 @@
+<section class="expect-section flex_center">
+  <div class="ep-label flex_center">
+    <div class="ep-text"><p>EXPECT IN</p></div>
+  </div>
+  <div class="ep-skills flex_sb">
+    @for (skill of epSkills; track skill.name) {
+      <div class="skill-set flex_center">
+        <img src="{{skill.icon}}" alt="skill image">
+        <p>{{skill.name}}</p>
+      </div>
+    }
+  </div>
+</section>

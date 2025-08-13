@@ -1,0 +1,64 @@
+.expect-section {
+  height: 300px;
+  width: 100%;
+  // background: #4c2122;
+  overflow: hidden;
+  pointer-events: none;
+  gap: 50px;
+  flex-direction: column;
+
+  .ep-label {
+    height: 25px;
+    width: 100%;
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    p {
+      color: var(--primary-gold);
+      font-family: var(--primary-font), sans-serif;
+    }
+
+    .divider {
+      height: 5px;
+      width: 100%;
+    }
+  }
+
+  .ep-label::before,
+  .ep-label::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--divider-dark);
+  }
+
+  .ep-label::before {
+    margin-right: 0.75rem;
+    margin-left: 5rem;
+  }
+
+  .ep-label::after {
+    margin-left: 0.75rem;
+    margin-right: 5rem;
+  }
+
+  .ep-skills {
+    height: 70px;
+    width: 70%;
+    padding-inline: 5rem;
+
+    .skill-set {
+      gap: 20px;
+    }
+
+    img {
+      height: 50px;
+      object-fit: contain;
+    }
+  }
+
+  p {
+    font-family: var(--secondary-font), sans-serif;
+    font-size: 1.3rem;
+  }
+}

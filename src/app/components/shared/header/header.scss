@@ -1,5 +1,5 @@
 .header {
-  position: absolute;
+  position: fixed;
   top: 0;
   right: 0;
   height: 70px;
@@ -11,8 +11,10 @@
   justify-content: space-between;
   align-items: center;
 
+  z-index: 20;
+
   .logo-section {
-    height: 50px;
+    height: clamp(30px, 8vw, 50px);
     width: 120px;
 
     img {
@@ -27,6 +29,7 @@
   .menu-section p {
     color: var(--white-color);
     transition: color 1s ease;
+    font-size: clamp(1rem, 4vw, 1.5rem);
   }
 
    .menu-section p:hover {
