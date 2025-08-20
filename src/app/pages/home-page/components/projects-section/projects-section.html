@@ -9,13 +9,18 @@
         <h1 class="label-ls">PROJECTS</h1>
       </div>
       <div class="project-label-container">
-        @for (project of projects; track project.name) {
-          <div class="project-label">
+        @for (project of projects; track project.name; let i = $index) {
+          <div
+            [appStrikeThrough]="i"
+            [currentIndex]="currentIndex"
+            (click)="onProjectSelected(i)"
+            class="project-label"
+          >
             <div class="label flex_sb">
-              <p>{{project.name}}</p>
+              <p>{{ project.name }}</p>
               <fa-icon [icon]="faChevronRight"></fa-icon>
             </div>
-            <div [class.active]="!project.isSelected" class="strike-through"></div>
+            <div class="strike-through"></div>
           </div>
         }
       </div>
@@ -25,11 +30,10 @@
   <div class="slider-side flex_center">
     <div class="slider-container">
       <div appSliderAnimationDirective class="slider">
-        @for (project of projects; track project.name) {
-          <div class="card">
+        @for (project of reversedProjects; track project.image) {
+          <div class="card" [attr.data-project-name]="project.name">
             <div class="copy">
               <img src="{{project.image}}" alt="project image">
-<!--              <h1>{{ project.name }}</h1>-->
             </div>
           </div>
         }

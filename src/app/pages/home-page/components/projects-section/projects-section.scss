@@ -100,7 +100,7 @@
           overflow: hidden;
           transform: translate3d(-50%, -50%, 0);
           //cursor: pointer;
-          transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          //transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
           img {
             position: absolute;
@@ -125,8 +125,8 @@
 
         .card:hover {
           //cursor: pointer;
-          scale: 2;
-          transform: translate3d(-50%, -50%, 0) scale(1.05) rotate(2deg);
+          //scale: 2;
+          //transform: translate3d(-50%, -50%, 0) scale(1.05) rotate(2deg);
         }
       }
 
