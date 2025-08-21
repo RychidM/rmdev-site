@@ -10,6 +10,7 @@
   --bg-black-secondary : #171717;
   --white-10 : #333333;
   --divider-dark : #1e1e1e;
+  --divider-light : #4d4d4d;
   --selection-color: #4c2122;
 
   // Fonts
@@ -120,4 +121,8 @@ body {
 
 .mv-back {
   z-index: 1;
+}
+
+.padding2 {
+  padding: 2rem 2rem;
 }

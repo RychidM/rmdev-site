@@ -1,13 +1,50 @@
-<section class="expect-section flex_center">
-  <div class="ep-label flex_center">
-    <div class="ep-text"><p>EXPECT IN</p></div>
-  </div>
-  <div class="ep-skills flex_sb">
-    @for (skill of epSkills; track skill.name) {
-      <div class="skill-set flex_center">
-        <img src="{{skill.icon}}" alt="skill image">
-        <p>{{skill.name}}</p>
+<!--<div class="expect-section flex_center">-->
+<!--  <div class="ep-label flex_center">-->
+<!--    <div class="ep-text"><p>EXPECT IN</p></div>-->
+<!--  </div>-->
+<!--  <div class="ep-skills flex_sb">-->
+<!--    @for (skill of epSkills; track skill.name) {-->
+<!--      <div class="skill-set flex_center">-->
+<!--        <img src="{{skill.icon}}" alt="skill image">-->
+<!--        <p>{{skill.name}}</p>-->
+<!--      </div>-->
+<!--    }-->
+<!--  </div>-->
+<!--</div>-->
+<div class="expect-section flex_center">
+  <div class="section-wrapper flex_center">
+    <div class="ep-header flex_sb padding2">
+      <div class="ep-title">
+        <h1>EXPECT IN</h1>
       </div>
-    }
+      <div class="ep-slider-controls">
+        <div class="ep-next"></div>
+        <div class="ep-prev"></div>
+      </div>
+    </div>
+    <div class="slider-wrapper">
+      <div class="slider-container">
+        <div appCarouselSliderDirective class="slider flex_sb">
+          @for (skill of epSkills; track $index; let i = $index) {
+            <div class="slider-item flex_sb">
+              <div class="top flex_center">
+                <img src="{{skill.icon}}">
+              </div>
+              <div class="middle flex_center">
+                <div class="inner-wrapper flex_center">
+                  <p>0{{i+1}}</p>
+                </div>
+              </div>
+              <div class="bottom flex_center">
+                <h4>{{ skill.name }}</h4>
+                <p>{{ skill.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="slider-divider"></div>
+    </div>
   </div>
-</section>
+</div>
