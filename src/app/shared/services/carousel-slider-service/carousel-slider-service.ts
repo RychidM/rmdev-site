@@ -47,7 +47,7 @@ export class CarouselSliderService {
     this.updateLayout();
 
     window.addEventListener('resize', this.debounce(() => this.updateLayout(), 250));
-    setInterval(() => this.moveSlider('next'), 3000);
+    setInterval(() => this.moveSlider('next'), 10000);
     this.isInitialized = true;
   }
 
@@ -91,8 +91,8 @@ export class CarouselSliderService {
     const allSlides = Array.from(this.slider.querySelectorAll('.slider-item'));
     if (allSlides.length === 0) return;
 
-    this.itemWidth = 350; // From CSS: .slider-item has width: 350px
-
+    // this.itemWidth = parseFloat(window.getComputedStyle(this.originalSlides[0]).width); // From CSS: .slider-item has width: 350px
+    this.itemWidth = 350;
     // Get gap from CSS and calculate the width of a single step (item + gap)
     const sliderStyle = window.getComputedStyle(this.slider);
     const gap = parseFloat(sliderStyle.gap) || 0;
@@ -105,7 +105,7 @@ export class CarouselSliderService {
     const viewport = this.slider.parentElement;
     if (viewport) {
       // The width for N items is (itemWidth * N). The width for the N-1 gaps between them is (gap * (N-1)).
-      const viewportWidth = (this.itemWidth * itemsToShow) + (gap * (itemsToShow - 1));
+      const viewportWidth = (this.itemWidth * itemsToShow) + (gap * (itemsToShow - 1)) + (this.isMobile() ? 0 : 30);
       gsap.set(viewport, {width: viewportWidth, overflow: 'hidden'});
     }
 
@@ -144,4 +144,7 @@ export class CarouselSliderService {
       });
   }
 
+  isMobile() : boolean {
+    return window.innerWidth < 768;
+  }
 }

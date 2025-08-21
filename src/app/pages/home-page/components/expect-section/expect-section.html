@@ -17,9 +17,13 @@
       <div class="ep-title">
         <h1>EXPECT IN</h1>
       </div>
-      <div class="ep-slider-controls">
-        <div class="ep-next"></div>
-        <div class="ep-prev"></div>
+      <div class="ep-slider-controls flex_center">
+        <div (click)="moveSlider('prev')" class="ep-prev flex_center">
+          <fa-icon class="prev" [icon]="arrowLeft"></fa-icon>
+        </div>
+        <div (click)="moveSlider('next')" class="ep-next flex_center">
+          <fa-icon class="next" [icon]="arrowRight"></fa-icon>
+        </div>
       </div>
     </div>
     <div class="slider-wrapper">

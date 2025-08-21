@@ -1,16 +1,30 @@
 import {Component} from '@angular/core';
 import photos from '@constants/photos';
 import {CarouselSliderDirective} from '../../../../shared/directives/carousel-slider/carousel-slider-directive';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faArrowRight, faArrowLeft  } from '@fortawesome/free-solid-svg-icons'
+import {CarouselSliderService} from '../../../../shared/services/carousel-slider-service/carousel-slider-service';
 
 @Component({
   selector: 'app-expect-section',
   imports: [
-    CarouselSliderDirective
+    CarouselSliderDirective, FontAwesomeModule
   ],
   templateUrl: './expect-section.html',
   styleUrl: './expect-section.scss'
 })
 export class ExpectSection {
+
+  constructor(private sliderService: CarouselSliderService) {
+  }
+
+  arrowRight = faArrowRight;
+  arrowLeft = faArrowLeft;
+
+  moveSlider(direction: string) {
+    this.sliderService.moveSlider(direction);
+  }
+
   epSkills: ExpectSkill[] = [
     {
       name: "Flutter Dev",
