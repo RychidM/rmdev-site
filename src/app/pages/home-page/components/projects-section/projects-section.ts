@@ -6,10 +6,11 @@ import {SliderAnimationDirective} from '../../../../shared/directives/slider-ani
 import {GlowLines} from '../../../../components/shared/glow-lines/glow-lines';
 import {StrikeThrough} from '../../../../shared/directives/strike-through-animaiton/strike-through';
 import {SliderAnimationService} from '../../../../shared/services/slider-animation/slider-animation-service';
+import {DetailCursorDirective} from '../../../../shared/directives/detail-cursor/detail-cursor-directive';
 
 @Component({
   selector: 'app-projects-section',
-  imports: [FontAwesomeModule, SliderAnimationDirective, GlowLines, StrikeThrough],
+  imports: [FontAwesomeModule, SliderAnimationDirective, GlowLines, StrikeThrough, DetailCursorDirective],
   templateUrl: './projects-section.html',
   styleUrl: './projects-section.scss'
 })

@@ -31,7 +31,7 @@
     <div class="slider-container">
       <div appSliderAnimationDirective class="slider">
         @for (project of reversedProjects; track project.image) {
-          <div class="card" [attr.data-project-name]="project.name">
+          <div appDetailCursor [appDetailCursor]="'view project'" class="card" [attr.data-project-name]="project.name">
             <div class="copy">
               <img src="{{project.image}}" alt="project image">
             </div>

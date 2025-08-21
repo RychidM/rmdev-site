@@ -65,7 +65,7 @@ export class MagicCursorService {
       borderWidth: 1,
       borderColor: '#fff',
       backgroundColor: '#fff',
-      color: '#111',
+      color: '#000',
       duration: 0.3,
       lineHeight: 1,
     });
