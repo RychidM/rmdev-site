@@ -1,80 +1,10 @@
-//.expect-section {
-//  height: 300px;
-//  width: 100%;
-//  // background: #4c2122;
-//  overflow: hidden;
-//  pointer-events: none;
-//  gap: 50px;
-//  flex-direction: column;
-//
-//  .ep-label {
-//    height: 25px;
-//    width: 100%;
-//    gap: 20px;
-//
-//    flex-wrap: wrap;
-//
-//    p {
-//      color: var(--primary-gold);
-//      font-family: var(--primary-font), sans-serif;
-//    }
-//
-//    .divider {
-//      height: 5px;
-//      width: 100%;
-//    }
-//  }
-//
-//  .ep-label::before,
-//  .ep-label::after {
-//    content: '';
-//    flex: 1;
-//    border-bottom: 1px solid var(--divider-dark);
-//  }
-//
-//  .ep-label::before {
-//    margin-right: 0.75rem;
-//    margin-left: 5rem;
-//  }
-//
-//  .ep-label::after {
-//    margin-left: 0.75rem;
-//    margin-right: 5rem;
-//  }
-//
-//  .ep-skills {
-//    height: 70px;
-//    width: 70%;
-//    padding-inline: 5rem;
-//
-//    .skill-set {
-//      gap: 20px;
-//    }
-//
-//    img {
-//      height: 50px;
-//      object-fit: contain;
-//    }
-//  }
-//
-//  p {
-//    font-family: var(--secondary-font), sans-serif;
-//    font-size: 1.3rem;
-//  }
-//}
-
 .expect-section {
   height: 70vh;
   width: 100vw;
-  //background: var(--bg-black-secondary);
-  //align-items: center;
-
-  //padding: 20rem 20rem;
 
   .section-wrapper {
     height: 100%;
     width: 95%;
-    //background: var(--bg-black-secondary);
     flex-direction: column;
 
     .ep-header {
@@ -82,6 +12,7 @@
 
       .ep-slider-controls {
         gap: 10px;
+
         .ep-next, .ep-prev {
           width: clamp(50px, 6vw, 80px);
           height: clamp(50px, 6vw, 80px);
@@ -122,13 +53,11 @@
       position: relative;
       overflow: hidden;
       padding-inline: 10px;
-      //background: #FFB405;
 
       .slider-container {
         width: 90%;
         height: 80%;
         position: relative;
-        //background: #4c2122;
       }
 
       .slider {
@@ -145,8 +74,6 @@
           flex-direction: column;
           align-items: center;
           gap: 10px;
-          //background: #4d4d4d;
-          //justify-content: center;
 
           .middle {
             width: 60px;
@@ -222,17 +149,17 @@
 }
 
 @media (min-width: 1400px) {
- .expect-section {
-   .section-wrapper {
-     .slider-wrapper {
-       .slider-container {
-         .slider {
-           gap: 50px;
-         }
-       }
-     }
-   }
- }
+  .expect-section {
+    .section-wrapper {
+      .slider-wrapper {
+        .slider-container {
+          .slider {
+            gap: 50px;
+          }
+        }
+      }
+    }
+  }
 }
 
 @media (max-width: 480px) {
@@ -251,7 +178,6 @@
               width: 80vw;
 
               .top {
-                //height: 20%;
 
                 img {
                   height: 100px;
@@ -271,6 +197,3 @@
     }
   }
 }
-
-
-

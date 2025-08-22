@@ -88,6 +88,12 @@ body {
   justify-content: space-between;
 }
 
+.flex_sb_vert {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .absolute_center {
   position: absolute;
   top: 0;
