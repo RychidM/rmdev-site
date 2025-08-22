@@ -1,0 +1,34 @@
+.main-bg {
+  background: var(--bg-black-primary);
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  z-index: -1;
+
+  .ghost-text {
+    width: 100%;
+    height: 100%;
+    padding-inline: 2rem;
+
+
+    h1 {
+      color: var(--white-10);
+      font-size: clamp(10rem, 20vw, 20rem);
+      font-family: var(--secondary-font), serif;
+
+      z-index: 4;
+      pointer-events: none;
+
+    }
+
+    @media (max-width: 764px) {
+      h1 {
+        line-height: 0.6;
+      }
+    }
+  }
+
+
+}

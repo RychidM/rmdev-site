@@ -1,0 +1,40 @@
+<div class="expect-section flex_center">
+  <div class="section-wrapper flex_center">
+    <div class="ep-header flex_sb padding2">
+      <div class="ep-title">
+        <h1>EXPECT IN</h1>
+      </div>
+      <div class="ep-slider-controls flex_center">
+        <div (click)="moveSlider('prev')" class="ep-prev flex_center">
+          <fa-icon class="prev" [icon]="arrowLeft"></fa-icon>
+        </div>
+        <div (click)="moveSlider('next')" class="ep-next flex_center">
+          <fa-icon class="next" [icon]="arrowRight"></fa-icon>
+        </div>
+      </div>
+    </div>
+    <div class="slider-wrapper">
+      <div class="slider-container">
+        <div appCarouselSliderDirective class="slider flex_sb">
+          @for (skill of epSkills; track $index; let i = $index) {
+            <div class="slider-item flex_sb">
+              <div class="top flex_center">
+                <img src="{{skill.icon}}">
+              </div>
+              <div class="middle flex_center">
+                <div class="inner-wrapper flex_center">
+                  <p>0{{ i + 1 }}</p>
+                </div>
+              </div>
+              <div class="bottom flex_center">
+                <h4>{{ skill.name }}</h4>
+                <p>{{ skill.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="slider-divider"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 70px;
+  width: 100vw;
+  padding-inline: 50px;
+  margin-block: 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 20;
+
+  .logo-section {
+    height: clamp(30px, 8vw, 50px);
+    width: 120px;
+
+    img {
+      height: 100%;
+    }
+  }
+
+  .menu-section span {
+    color: var(--primary-gold);
+  }
+
+  .menu-section p {
+    color: var(--white-color);
+    transition: color 1s ease;
+    font-size: clamp(0.8rem, 4vw, 1.2rem);
+  }
+
+   .menu-section p:hover {
+      cursor: pointer;
+      color: var(--primary-gold);
+    }
+}
