@@ -9,6 +9,7 @@
   .rm-list-row {
     display: flex;
     justify-content: space-between;
+    margin-block: 2rem;
   }
 
   @media (max-width: 768px)  {
@@ -18,8 +19,12 @@
   }
 }
 
+.rm-section .rm-section-inner .rm-accordion .rm-accordion-item .rm-accordion-content p {
+  font-size: 1.2rem;
+}
+
 h1 {
-  font-size: 3.5rem;
+  font-size: clamp(2.5rem, 6vw, 4rem);
 }
 
 .section-heading {

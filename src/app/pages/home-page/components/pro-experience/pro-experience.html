@@ -18,8 +18,9 @@
             <p>{{ xp.content }}</p>
             @if (xp.techStack.length) {
               <div class="tech-stack-wrap">
+                <br>
                 <strong>Tech Stack:</strong>
-                <ul class="tt-list-row">
+                <ul class="rm-list-row">
                   @for (tech of xp.techStack; track $index) {
                     <li>{{ tech }}</li>
                   }
