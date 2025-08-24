@@ -7,6 +7,7 @@ import {HomeHeroSection} from './components/home-hero-section/home-hero-section'
 import {ExpectSection} from './components/expect-section/expect-section';
 import {ProjectsSection} from './components/projects-section/projects-section';
 import {ProExperience} from './components/pro-experience/pro-experience';
+import {HomeFooter} from './components/home-footer/home-footer';
 
 @Component({
   selector: 'app-home-page',
@@ -17,7 +18,8 @@ import {ProExperience} from './components/pro-experience/pro-experience';
     HomeHeroSection,
     ExpectSection,
     ProjectsSection,
-    ProExperience
+    ProExperience,
+    HomeFooter
   ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss'

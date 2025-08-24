@@ -1,0 +1,39 @@
+<!--<app-glow-lines/>-->
+<div class="footer-section flex_center padding-left-sm-3-p padding-right-sm-3-p">
+  <app-glow-lines/>
+  <div class="rm-section-inner max-width-1200">
+    <div class="footer flex_sb">
+      <div class="left-side">
+        <h3 class="max-width-350">{{ title }}</h3>
+        <p class="max-width-350">{{ subInfo }}</p>
+      </div>
+      <div class="middle-side flex_center">
+        <img src="{{logo}}" alt="footer logo">
+      </div>
+      <div class="right-side flex_center_col">
+        <div class="socials-wrap">
+          <ul class="socials flex_sb max-width-200">
+            @for (social of socials; track $index) {
+              <li appMagneticItem [scale]="1.5"><a href="{{social.link}}" target="_blank" rel="noopener">
+                <fa-icon [icon]="social.icon"></fa-icon>
+              </a></li>
+            }
+          </ul>
+        </div>
+        <a href="mailto:{{emailAddress}}" class="email-wrap max-width-350 flex_center">
+          <div class="email-box flex_center">
+            {{emailAddress}}
+          </div>
+          <div class="email-icon flex_center">
+            <fa-icon [icon]="emailIcon"></fa-icon>
+          </div>
+        </a>
+        <div class="rm-copyright">
+          © Copyright {{currentYear}} - <a href="#" target="_blank" rel="noopener"
+                           class="tt-link"> All rights reserved </a>
+          - rmdev
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

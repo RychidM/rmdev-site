@@ -24,7 +24,8 @@
 
   .glow-line {
     width: 1.5px;
-    height: 100vh;
+    // Changed from 100vh to 100% to allow the line to adapt to the height of its parent container.
+    height: 100%;
     background: var(--divider-dark);
     display: flex;
 

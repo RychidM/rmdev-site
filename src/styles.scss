@@ -47,6 +47,7 @@ a {
   color: currentColor;
   text-decoration: none;
   outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 p {
@@ -60,6 +61,11 @@ a:hover, a:focus {
 img {
   max-width: 100%;
   height: auto;
+  user-select: none;
+}
+
+ul {
+  list-style: none;
 }
 
 .strike-through {
@@ -141,8 +147,14 @@ body {
 }
 
 //Maximum margin classes
+.max-width-1400 { max-width: 1400px !important; }
+.max-width-1200 { max-width: 1200px !important; }
+.max-width-1300 { max-width: 1300px !important; }
 .max-width-1100 { max-width: 1100px !important; }
 .max-width-800 { max-width: 800px !important; }
+.max-width-350 { max-width: 400px !important; }
+.max-width-300 { max-width: 300px !important; }
+.max-width-200 { max-width: 200px !important; }
 
 // Section Inner
 .rm-section-inner {
@@ -187,5 +199,6 @@ body {
 .padding-left-sm-3-p { padding-left: 3% !important; }
 .padding-right-sm-3-p { padding-right: 3% !important; }
 .padding-vertical-45 { padding-block: 45px !important; }
+.padding-top-80 { padding-top: 80px !important; }
 
 .margin-bottom-15-p { margin-bottom: 15% !important; }
