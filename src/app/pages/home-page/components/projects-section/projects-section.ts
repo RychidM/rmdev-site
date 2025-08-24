@@ -21,6 +21,7 @@ export class ProjectsSection {
 
   faChevronRight = faChevronRight;
   currentIndex: number = 0;
+
   projects: Project[] = [
     {
       name: "Blue Palette",

@@ -108,9 +108,16 @@
     left: 10%;
     bottom: 10%;
     height: 70px;
-    width: 150px;
+    width: 200px;
 
     align-items: center;
+
+    fa-icon {
+      //background: deeppink;
+      height: 40px;
+      width: 40px;
+      font-size: 1.55rem;
+    }
   }
 
   .scroll-icon {

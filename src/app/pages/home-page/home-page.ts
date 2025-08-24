@@ -6,6 +6,7 @@ import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
 import {HomeHeroSection} from './components/home-hero-section/home-hero-section';
 import {ExpectSection} from './components/expect-section/expect-section';
 import {ProjectsSection} from './components/projects-section/projects-section';
+import {ProExperience} from './components/pro-experience/pro-experience';
 
 @Component({
   selector: 'app-home-page',
@@ -15,7 +16,8 @@ import {ProjectsSection} from './components/projects-section/projects-section';
     Header,
     HomeHeroSection,
     ExpectSection,
-    ProjectsSection
+    ProjectsSection,
+    ProExperience
   ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss'

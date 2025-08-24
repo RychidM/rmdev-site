@@ -83,6 +83,13 @@ body {
   align-items: center;
 }
 
+.flex_center_col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 .flex_sb {
   display: flex;
   justify-content: space-between;
@@ -132,3 +139,53 @@ body {
 .padding2 {
   padding: 2rem 2rem;
 }
+
+//Maximum margin classes
+.max-width-1100 { max-width: 1100px !important; }
+.max-width-800 { max-width: 800px !important; }
+
+// Section Inner
+.rm-section-inner {
+  position: relative;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  z-index: 2;
+}
+
+/* ------------------------------------------------------------- *
+ * rm-Section
+/* ------------------------------------------------------------- */
+
+.rm-section {
+  position: relative;
+  padding: 80px 0;
+}
+
+@media (max-width: 991px) {
+  .rm-section {
+    padding: 6% 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .rm-section {
+    padding: 10% 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .rm-section {
+    padding: 15% 0;
+  }
+}
+
+/* ------------------------------------------------------------- *
+ * Global Padding
+/* ------------------------------------------------------------- */
+.padding-bottom-xlg-150 { padding-bottom: 150px !important; }
+.padding-left-sm-3-p { padding-left: 3% !important; }
+.padding-right-sm-3-p { padding-right: 3% !important; }
+.padding-vertical-45 { padding-block: 45px !important; }
+
+.margin-bottom-15-p { margin-bottom: 15% !important; }
