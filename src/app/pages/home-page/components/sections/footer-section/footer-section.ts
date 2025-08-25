@@ -26,7 +26,7 @@ export class FooterSection implements AfterViewInit {
       {
         y: '0%',
         scrollTrigger: {
-          trigger: this.footer.nativeElement,
+          trigger: footerEl,
           start: 'top bottom',
           end: 'top center',
           scrub: true,

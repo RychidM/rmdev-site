@@ -23,8 +23,21 @@ export class HeaderSection implements AfterViewInit {
     ngAfterViewInit(): void {
       const heroEl = this.hero.nativeElement;
 
+      const heroFadeTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: heroEl,
+          start: 'bottom 75%',
+          scrub: true
+        }
+      });
+
+      heroFadeTl.to(heroEl, {
+        autoAlpha: 0,
+      })
+
       gsap.to(heroEl, {
         // opacity: 0,
+        yPercent: -25,
         scrollTrigger: {
           trigger: heroEl,
           start: 'top top',
