@@ -15,7 +15,20 @@ import {gsap, Expo} from 'gsap/all';
   styleUrl: './home-hero-section.scss'
 })
 export class HomeHeroSection implements  AfterViewInit {
-  icons = [faLinkedin, faGithub, faFileAlt];
+  resumeUrl = "assets/pdf/Richard-Oppong-resume.pdf";
+  icons = [
+    {
+      "link": "https://github.com/rychidm",
+      "icon": faGithub,
+    },
+    {
+      "link": "https://www.linkedin.com/in/richard-oppong-826298215",
+      "icon": faLinkedin
+    },{
+      "link": this.resumeUrl,
+      "icon": faFileAlt
+    }
+  ];
   arrowDown = faChevronDown;
 
   ngAfterViewInit() {
