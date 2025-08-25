@@ -43,7 +43,7 @@ export class HomeHeroSection implements  AfterViewInit {
     hero?.classList.add('show');
 
     const tl = gsap.timeline();
-    tl.from(".name-section", {duration: 2.5, y: 30, x: 50, autoAlpha: 0, ease: Expo.easeInOut});
+    tl.from(".name-section", {duration: 2.5, y: 30,  autoAlpha: 0, ease: Expo.easeInOut});
     tl.from(".prof-section", {duration: 2.5, y: 20, autoAlpha: 0, ease: Expo.easeInOut, clearProps: "all" }, 0.2);
   }
 

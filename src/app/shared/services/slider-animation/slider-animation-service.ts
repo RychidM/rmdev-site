@@ -77,12 +77,24 @@ export class SliderAnimationService {
     this.cards = cards as HTMLElement[];
     // const cardsLength = cards.length;
 
-    gsap.to(cards, {
+    const slidesTL = gsap.timeline({
+      // autoAlpha: 0,
+      scrollTrigger: {
+        trigger: cards,
+        start: 'top 95%',
+      }
+    });
+
+    slidesTL.fromTo(cards, {
+      autoAlpha: 0,
+    }, {
+      autoAlpha: 1,
       y: (i) => -15 + (15 * i) + "%",
       z: (i) => 15 * i,
       duration: 1,
       ease: "cubic",
       stagger: -0.1,
+      scrub: true,
     });
   }
 

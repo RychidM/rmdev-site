@@ -1,29 +1,29 @@
-import { Component } from '@angular/core';
-import {Background} from '../../components/shared/background/background';
-import {Header} from '../../components/shared/header/header';
+import { Component, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
-
-import {HomeHeroSection} from './components/home-hero-section/home-hero-section';
-import {ExpectSection} from './components/expect-section/expect-section';
-import {ProjectsSection} from './components/projects-section/projects-section';
-import {ProExperience} from './components/pro-experience/pro-experience';
-import {HomeFooter} from './components/home-footer/home-footer';
+import {HeaderSection} from './components/sections/header-section/header-section';
+import {MainSection} from './components/sections/main-section/main-section';
+import {FooterSection} from './components/sections/footer-section/footer-section';
+import {SmoothScroll} from '../../shared/services/smooth-scroll/smooth-scroll';
 
 @Component({
   selector: 'app-home-page',
   imports: [
     FontAwesomeModule,
-    Background,
-    Header,
-    HomeHeroSection,
-    ExpectSection,
-    ProjectsSection,
-    ProExperience,
-    HomeFooter
+    HeaderSection,
+    MainSection,
+    FooterSection
   ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss'
 })
-export class HomePage {
+export class HomePage implements AfterViewInit {
+
+  constructor(private scrollService : SmoothScroll) {}
+
+  @ViewChild('scrollContainer', { static: true }) scrollContainer! : ElementRef;
+
+  ngAfterViewInit() {
+    // this.scrollService.init(this.scrollContainer.nativeElement);
+  }
 
 }
