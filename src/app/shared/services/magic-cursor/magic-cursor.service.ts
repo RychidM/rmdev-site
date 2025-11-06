@@ -146,9 +146,7 @@ export class MagicCursorService {
       element.innerText = animateText;
 
       if (iterations >= maxLength) {
-        if (this.interval !== null) {
-          clearInterval(this.interval);
-        }
+        clearInterval(this.interval!);
         element.innerText = targetText;
       }
 
@@ -164,9 +162,7 @@ export class MagicCursorService {
   destroy(): void {
     document.removeEventListener('mousemove', this.trackMouse);
     gsap.ticker.remove(this.followCursor);
-    if (this.interval !== null) {
-      clearInterval(this.interval);
-      this.interval = null;
-    }
+    clearInterval(this.interval!);
+    this.interval = null;
   }
 }
