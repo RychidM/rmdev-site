@@ -3,15 +3,15 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Scrollbar from 'smooth-scrollbar';
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 @Injectable({
   providedIn: 'root'
 })
 export class SmoothScroll {
-  private scrollbar : Scrollbar | null = null;
+  private scrollbar: Scrollbar | null = null;
 
-  init(scrollContainer: HTMLElement) : void {
+  init(scrollContainer: HTMLElement): void {
     if (this.scrollbar) return;
 
     this.scrollbar = Scrollbar.init(scrollContainer, {
@@ -43,15 +43,15 @@ export class SmoothScroll {
     ScrollTrigger.refresh();
   }
 
-  getScrollbar() : Scrollbar | null {
+  getScrollbar(): Scrollbar | null {
     return this.scrollbar;
   }
 
-  getScrollElement() : HTMLElement | null {
+  getScrollElement(): HTMLElement | null {
     return this.scrollbar?.containerEl || null;
   }
 
-  destroy() : void {
+  destroy(): void {
     this.scrollbar?.destroy();
     this.scrollbar = null;
   }
