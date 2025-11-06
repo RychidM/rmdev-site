@@ -1,7 +1,7 @@
-import {Injectable, ElementRef} from '@angular/core';
-import {BehaviorSubject} from 'rxjs';
-import {gsap} from 'gsap';
-import {CustomEase} from 'gsap/CustomEase';
+import { Injectable, ElementRef } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+import { gsap } from 'gsap';
+import { CustomEase } from 'gsap/CustomEase';
 
 @Injectable({
   providedIn: 'root'
@@ -42,7 +42,7 @@ export class SliderAnimationService {
     });
   }
 
-  public slideToIndex(index : number) : void {
+  public slideToIndex(index: number): void {
     if (this.isAnimating.value) return;
 
     const currentLastCardIndex = this.cards.length - 1;
@@ -67,7 +67,7 @@ export class SliderAnimationService {
     });
 
     cardsToMove.reverse().forEach((card: HTMLElement) => {
-      tl.to(card, { y : "+=150%", duration: 0.75, ease: "cubic" }, "<");
+      tl.to(card, { y: "+=150%", duration: 0.75, ease: "cubic" }, "<");
     });
 
   }
@@ -98,7 +98,7 @@ export class SliderAnimationService {
     });
   }
 
-  getCards() : HTMLElement[] {
+  getCards(): HTMLElement[] {
     return this.cards;
   }
 

@@ -11,6 +11,10 @@ gsap.registerPlugin(ScrollTrigger);
 export class SmoothScroll {
   private scrollbar: Scrollbar | null = null;
 
+  /**
+   * Initializes smooth scrollbar with GSAP ScrollTrigger integration
+   * @param scrollContainer - The HTML element to apply smooth scrolling to
+   */
   init(scrollContainer: HTMLElement): void {
     if (this.scrollbar) return;
 

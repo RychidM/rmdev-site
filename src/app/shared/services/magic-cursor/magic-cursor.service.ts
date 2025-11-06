@@ -119,6 +119,11 @@ export class MagicCursorService {
     });
   }
 
+  /**
+   * Animates text with a "hacker" style effect where random letters transition to the target text
+   * @param element - The HTML element containing the text to animate
+   * @param targetText - The final text to display after animation completes
+   */
   animateText(element: HTMLElement, targetText: string): void {
     let iterations: number = 0;
     const currentText = element.innerText;
