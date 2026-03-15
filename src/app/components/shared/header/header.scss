@@ -14,12 +14,17 @@
   z-index: 20;
 
   .logo-section {
+    display: block;
     height: clamp(30px, 8vw, 50px);
     width: 120px;
 
     img {
       height: 100%;
     }
+  }
+
+  .menu-section {
+    display: block;
   }
 
   .menu-section span {
