@@ -1,0 +1,149 @@
+.rm-accordion-content {
+  display: block !important;
+
+  visibility: hidden;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+
+  .rm-list-row {
+    display: flex;
+    justify-content: space-between;
+    margin-block: 2rem;
+  }
+
+  @media (max-width: 768px)  {
+    .rm-list-row {
+      flex-direction: column;
+    }
+  }
+}
+
+.rm-section .rm-section-inner .rm-accordion .rm-accordion-item .rm-accordion-content p {
+  font-size: 1.2rem;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.section-heading {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-heading h1:first-child {
+  margin-left: -5rem;
+}
+
+.section-heading h1:last-child {
+  margin-left: 5rem;
+  -webkit-text-stroke: 1px var(--white-color);
+  color: transparent;
+}
+
+.rm-accordion-heading {
+  position: relative;
+  padding: 20px 13% 20px 0;
+  cursor: pointer;
+}
+.rm-accordion-item:first-child .tt-accordion-heading {
+  padding-top: 0;
+}
+
+.rm-accordion.rm-ac-borders .rm-accordion-heading {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-top: 1px solid rgb(125 125 125 / 40%);
+}
+
+.rm-accordion.rm-ac-borders .rm-accordion-item:last-child {
+  border-bottom: 1px solid rgb(125 125 125 / 40%);
+}
+
+.rm-ac-head-title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+@media (max-width: 991px) {
+  .rm-ac-head-title {
+    font-size: 28px;
+  }
+}
+
+.rm-accordion-subtext {
+  margin-top: 10px;
+  font-size: 19px;
+  font-weight: normal;
+  color: #999;
+}
+
+.rm-accordion.rm-ac-xlg .rm-accordion-heading {
+  padding-block: 45px;
+}
+
+.rm-accordion.rm-ac-xlg .tt-ac-head-title {
+  font-size: calc(24px + 1.5vw);
+}
+
+.rm-accordion-caret-wrap {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate3d(0, -50%, 0);
+}
+
+.rm-accordion-caret {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  color: #FFF;
+  cursor: pointer;
+  z-index: 2;
+  opacity: .3;
+  transition: opacity 0.3s;
+}
+
+.rm-accordion-item:not(.active) .rm-accordion-heading:hover .rm-accordion-caret,
+.rm-accordion-caret:hover {
+  opacity: 1;
+}
+
+.rm-accordion-caret::before,
+.rm-accordion-caret::after {
+  position: absolute;
+  display: block;
+  content: "";
+  background-color: #FFF;
+}
+
+.rm-accordion-caret::before {
+  width: 3px;
+  height: 100%;
+  // Using `transform` is more performant and reliable for animations than changing `height`.
+  transition: transform 0.3s ease-in-out;
+  transform-origin: center; // Ensures the bar scales from its center.
+}
+
+.rm-accordion-caret::after {
+  width: 100%;
+  height: 3px;
+}
+
+.rm-accordion-item.active .rm-accordion-caret::before {
+  transform: scaleY(0);
+}
+
+.rm-accordion {
+  position: relative;
+}
+
+.rm-accordion-item {
+  position: relative;
+}

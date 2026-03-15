@@ -54,6 +54,33 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Code Standards
+
+This project follows strict TypeScript and code quality standards:
+
+### TypeScript Standards
+- **Strict Mode**: TypeScript strict mode is enabled in `tsconfig.json`
+- **Explicit Return Types**: All functions and methods must have explicit return type annotations
+- **No Implicit Any**: Avoid using `any` type; use proper type annotations
+- **Type Safety**: Properly type all variables, parameters, and return values
+
+### Code Formatting
+- **Spacing**: Use consistent spacing (no space before colons in type annotations)
+- **Quotes**: Use single quotes for strings (except in HTML templates)
+- **Imports**: Organize imports with proper grouping and spacing
+- **Semicolons**: Always use semicolons to terminate statements
+
+### Code Organization
+- **Models**: Place interface definitions in `src/app/shared/models/`
+- **Services**: Place services in appropriate feature or shared directories
+- **Constants**: Extract magic numbers to named constants
+- **Comments**: Add JSDoc comments for complex functions
+
+### Best Practices
+- **Cleanup**: Implement proper cleanup in services (remove event listeners, clear intervals)
+- **Lifecycle Hooks**: Always specify return types for Angular lifecycle hooks
+- **DRY Principle**: Avoid code duplication by extracting reusable logic
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

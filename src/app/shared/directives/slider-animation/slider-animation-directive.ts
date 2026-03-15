@@ -1,4 +1,4 @@
-import {Directive, AfterViewInit, ElementRef, HostListener} from '@angular/core';
+import {Directive, AfterViewInit, ElementRef} from '@angular/core';
 import {SliderAnimationService} from '../../services/slider-animation/slider-animation-service';
 import {CustomEase} from 'gsap/all';
 import {gsap} from 'gsap/gsap-core';
@@ -17,8 +17,4 @@ export class SliderAnimationDirective implements AfterViewInit {
     this.animationService.init(this.elRef);
   }
 
-  @HostListener('click')
-  onClick() {
-    this.animationService.slideToNext();
-  }
 }

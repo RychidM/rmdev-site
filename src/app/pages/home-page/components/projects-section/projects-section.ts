@@ -1,12 +1,13 @@
-import { Component, QueryList, ElementRef, ViewChildren } from '@angular/core';
+import { Component } from '@angular/core';
 import photos from '@constants/photos';
-import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
-import {faChevronRight} from '@fortawesome/free-solid-svg-icons';
-import {SliderAnimationDirective} from '../../../../shared/directives/slider-animation/slider-animation-directive';
-import {GlowLines} from '../../../../components/shared/glow-lines/glow-lines';
-import {StrikeThrough} from '../../../../shared/directives/strike-through-animaiton/strike-through';
-import {SliderAnimationService} from '../../../../shared/services/slider-animation/slider-animation-service';
-import {DetailCursorDirective} from '../../../../shared/directives/detail-cursor/detail-cursor-directive';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { SliderAnimationDirective } from '../../../../shared/directives/slider-animation/slider-animation-directive';
+import { GlowLines } from '../../../../components/shared/glow-lines/glow-lines';
+import { StrikeThrough } from '../../../../shared/directives/strike-through-animation/strike-through';
+import { SliderAnimationService } from '../../../../shared/services/slider-animation/slider-animation-service';
+import { DetailCursorDirective } from '../../../../shared/directives/detail-cursor/detail-cursor-directive';
+import { Project } from '../../../../shared/models/project.model';
 
 @Component({
   selector: 'app-projects-section',
@@ -21,6 +22,7 @@ export class ProjectsSection {
 
   faChevronRight = faChevronRight;
   currentIndex: number = 0;
+
   projects: Project[] = [
     {
       name: "Blue Palette",
@@ -36,11 +38,11 @@ export class ProjectsSection {
     },
   ];
 
-  get reversedProjects() : Project[] {
+  get reversedProjects(): Project[] {
     return this.projects.slice().reverse();
   }
 
-  onProjectSelected(index: number) : void {
+  onProjectSelected(index: number): void {
     if (this.currentIndex === index) {
       return;
     }
@@ -55,9 +57,4 @@ export class ProjectsSection {
       this.sliderService.slideToIndex(liveIndex);
     }
   }
-}
-
-export default interface Project {
-  name: string;
-  image: string;
 }

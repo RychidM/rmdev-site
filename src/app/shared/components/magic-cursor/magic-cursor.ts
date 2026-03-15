@@ -1,5 +1,5 @@
-import {AfterViewInit, Component, ElementRef} from '@angular/core';
-import { MagicCursorService }  from '../../services/magic-cursor/magic-cursor.service';
+import { AfterViewInit, Component, ElementRef } from '@angular/core';
+import { MagicCursorService } from '../../services/magic-cursor/magic-cursor.service';
 
 @Component({
   selector: 'app-magic-cursor',
@@ -7,13 +7,13 @@ import { MagicCursorService }  from '../../services/magic-cursor/magic-cursor.se
   templateUrl: './magic-cursor.html',
   styleUrl: './magic-cursor.scss'
 })
-export class MagicCursor implements  AfterViewInit {
+export class MagicCursor implements AfterViewInit {
 
-    constructor(private el: ElementRef, private cursorService: MagicCursorService) { }
+  constructor(private el: ElementRef, private cursorService: MagicCursorService) { }
 
-    ngAfterViewInit(): void {
-      const ball = this.el.nativeElement.querySelector("#ball");
-      this.cursorService.init(ball);
-    }
+  ngAfterViewInit(): void {
+    const ball = this.el.nativeElement.querySelector('#ball');
+    this.cursorService.init(ball);
+  }
 
 }

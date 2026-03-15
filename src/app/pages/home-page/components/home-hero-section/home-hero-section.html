@@ -14,13 +14,15 @@
   </div>
   <div class="links-section flex_sb">
     @for (icon of icons; track $index) {
-      <fa-icon appMagneticItem [scale]="1.5" [icon]="icon"></fa-icon>
+      <a appMagneticItem [scale]="1.5" href="{{icon.link}}" target="_blank" rel="noopener">
+        <fa-icon [icon]="icon.icon"></fa-icon>
+      </a>
     }
   </div>
   <div class="scroll-icon flex_center">
-    <div  appMagneticItem class="ss-icons flex_center">
-      @for (_ of [1,2]; track $index) {
-        <fa-icon  class="sc-icon" [icon]="arrowDown"></fa-icon>
+    <div appMagneticItem class="ss-icons flex_center">
+      @for (_ of [1, 2]; track $index) {
+        <fa-icon class="sc-icon" [icon]="arrowDown"></fa-icon>
       }
     </div>
   </div>

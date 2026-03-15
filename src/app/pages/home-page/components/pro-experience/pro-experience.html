@@ -1,0 +1,35 @@
+<div class="rm-section padding-bottom-xlg-150 padding-left-sm-3-p padding-right-sm-3-p">
+  <div class="rm-section-inner max-width-1100">
+    <div class="section-heading margin-bottom-15-p">
+      <h1>PROFESSIONAL</h1>
+      <h1>EXPERIENCE</h1>
+    </div>
+    <div class="rm-accordion rm-ac-xlg rm-ac-borders">
+      @for (xp of experiences; track $index; let i = $index) {
+        <div class="rm-accordion-item" [class.active]="xp.isOpen">
+          <div class="rm-accordion-heading" (click)="toggleXP(i)">
+            <h3 class="rm-ac-head-title">{{ xp.title }}</h3>
+            <div class="rm-accordion-subtext">{{ xp.subTitle }}</div>
+            <div class="rm-accordion-caret-wrap">
+              <div appMagneticItem [scale]="2" class="rm-accordion-caret"></div>
+            </div>
+          </div>
+          <div [appAccordion]="xp.isOpen" class="rm-accordion-content max-width-800">
+            <p>{{ xp.content }}</p>
+            @if (xp.techStack.length) {
+              <div class="tech-stack-wrap">
+                <br>
+                <strong>Tech Stack:</strong>
+                <ul class="rm-list-row">
+                  @for (tech of xp.techStack; track $index) {
+                    <li>{{ tech }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

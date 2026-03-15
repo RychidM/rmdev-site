@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 import gsap from 'gsap';
 
 @Injectable({
@@ -21,7 +21,12 @@ export class CarouselSliderService {
   }
 
   // Utility to prevent rapid firing of the resize handler
-  private debounce<F extends (...args: any[]) => any>(func: F, waitFor: number) {
+  /**
+   * Utility to prevent rapid firing of the resize handler
+   * @param func - The function to debounce
+   * @param waitFor - The delay in milliseconds
+   */
+  private debounce<F extends (...args: any[]) => any>(func: F, waitFor: number): (...args: Parameters<F>) => void {
     let timeout: ReturnType<typeof setTimeout> | null = null;
     const debounced = (...args: Parameters<F>) => {
       if (timeout !== null) {
@@ -144,7 +149,7 @@ export class CarouselSliderService {
       });
   }
 
-  isMobile() : boolean {
+  isMobile(): boolean {
     return window.innerWidth < 768;
   }
 }
