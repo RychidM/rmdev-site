@@ -4,11 +4,12 @@ import {CarouselSliderDirective} from '../../../../shared/directives/carousel-sl
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faArrowRight, faArrowLeft  } from '@fortawesome/free-solid-svg-icons'
 import {CarouselSliderService} from '../../../../shared/services/carousel-slider-service/carousel-slider-service';
+import {NgOptimizedImage} from '@angular/common';
 
 @Component({
   selector: 'app-expect-section',
   imports: [
-    CarouselSliderDirective, FontAwesomeModule
+    CarouselSliderDirective, FontAwesomeModule, NgOptimizedImage
   ],
   templateUrl: './expect-section.html',
   styleUrl: './expect-section.scss'
