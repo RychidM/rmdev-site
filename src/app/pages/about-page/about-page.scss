@@ -127,7 +127,7 @@
   .btn {
     padding: 0.8rem 1.2rem;
     border-radius: 0.5rem;
-    border: 1px solid var(--divider-light);
+    border: 1px solid color-mix(in srgb, var(--white-color) 25%, transparent);
     font-size: 0.95rem;
     transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
   }
@@ -137,13 +137,14 @@
   }
 
   .btn-primary {
-    background: var(--primary-gold);
-    border-color: var(--primary-gold);
-    color: var(--black-color);
+    background: color-mix(in srgb, var(--primary-gold) 30%, transparent);
+    border-color: color-mix(in srgb, var(--primary-gold) 45%, transparent);
+    color: var(--white-color);
   }
 
   .btn-outline {
-    background: transparent;
+    background: color-mix(in srgb, var(--white-color) 2%, transparent);
+    border-color: color-mix(in srgb, var(--white-color) 20%, transparent);
     color: var(--white-color);
   }
 
