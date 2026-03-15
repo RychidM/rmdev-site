@@ -1,9 +1,9 @@
-import {Component, ElementRef, ViewChild, AfterViewInit, OnDestroy} from '@angular/core';
-import {gsap} from 'gsap';
-import {ScrollTrigger} from 'gsap/ScrollTrigger';
-import {ExpectSection} from '../../expect-section/expect-section';
-import {ProjectsSection} from '../../projects-section/projects-section';
-import {ProExperience} from '../../pro-experience/pro-experience';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ExpectSection } from '../../expect-section/expect-section';
+import { ProjectsSection } from '../../projects-section/projects-section';
+import { ProExperience } from '../../pro-experience/pro-experience';
 
 gsap.registerPlugin(ScrollTrigger);
 

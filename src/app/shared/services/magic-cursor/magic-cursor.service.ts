@@ -7,7 +7,17 @@ import { gsap } from 'gsap/gsap-core'
 export class MagicCursorService {
 
   private readonly letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  interval : any = null;
+  private interval: ReturnType<typeof setInterval> | null = null;
+
+  // Constants for cursor styling
+  private readonly DEFAULT_CURSOR_SIZE = 30;
+  private readonly DEFAULT_CURSOR_OPACITY = 0.5;
+  private readonly DEFAULT_CURSOR_BORDER = 1;
+  private readonly DEFAULT_CURSOR_BG = 'rgba(255, 255, 255, 0.2)';
+  private readonly DEFAULT_CURSOR_SHADOW = '0 8px 32px 0 rgba(31, 38, 135, 0.37)';
+  private readonly TEXT_CURSOR_SIZE = 95;
+  private readonly TEXT_CURSOR_OPACITY = 0.8;
+  private readonly ANIMATION_DURATION = 0.3;
 
   private ball!: HTMLElement;
   private mouse = { x: 0, y: 0 };
@@ -15,30 +25,29 @@ export class MagicCursorService {
   private ratio = 0.15;
   private active = false;
 
-  init(ball: HTMLElement) {
+  init(ball: HTMLElement): void {
     this.ball = ball;
 
     gsap.set(this.ball, {
       xPercent: -50,
       yPercent: -50,
-      width: 30,
-      height: 30,
+      width: this.DEFAULT_CURSOR_SIZE,
+      height: this.DEFAULT_CURSOR_SIZE,
       borderRadius: '50%',
-      borderWidth: 1,
-      opacity: 0.5,
+      borderWidth: this.DEFAULT_CURSOR_BORDER,
+      opacity: this.DEFAULT_CURSOR_OPACITY,
     });
 
     document.addEventListener('mousemove', this.trackMouse);
     gsap.ticker.add(this.followCursor);
-
   }
 
-  private trackMouse = (e: MouseEvent) => {
+  private trackMouse = (e: MouseEvent): void => {
     this.mouse.x = e.clientX;
     this.mouse.y = e.clientY;
   }
 
-  private followCursor = () => {
+  private followCursor = (): void => {
     if (!this.active) {
       this.pos.x += (this.mouse.x - this.pos.x) * this.ratio;
       this.pos.y += (this.mouse.y - this.pos.y) * this.ratio;
@@ -46,67 +55,76 @@ export class MagicCursorService {
     }
   }
 
-  setHover(active: boolean) {
+  setHover(active: boolean): void {
     this.active = active;
-    gsap.to(this.ball, { scale: active ? 2 : 1, duration: 0.3 })
+    gsap.to(this.ball, { scale: active ? 2 : 1, duration: this.ANIMATION_DURATION })
   }
 
-  showText(text: string) {
-
+  showText(text: string): void {
     this.ball.innerHTML = `<div class="ball-view">${text}</div>`;
 
     gsap.to(this.ball, {
-      width: 95,
-      height: 95,
-      opacity: 0.8,
+      width: this.TEXT_CURSOR_SIZE,
+      height: this.TEXT_CURSOR_SIZE,
+      opacity: this.TEXT_CURSOR_OPACITY,
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      borderWidth: 1,
+      borderWidth: this.DEFAULT_CURSOR_BORDER,
       borderColor: '#fff',
       backgroundColor: '#fff',
       color: '#000',
-      duration: 0.3,
+      duration: this.ANIMATION_DURATION,
       lineHeight: 1,
     });
   }
 
 
-  reset() {
+  reset(): void {
     this.ball.innerHTML = '';
     gsap.to(this.ball, {
-      width: 30,
-      height: 30,
-      opacity: 0.5,
-      borderWidth: 1,
-      backgroundColor: 'rgba(255, 255, 255, 0.2)',
-      duration: 0.3,
-      boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)'
+      width: this.DEFAULT_CURSOR_SIZE,
+      height: this.DEFAULT_CURSOR_SIZE,
+      opacity: this.DEFAULT_CURSOR_OPACITY,
+      borderWidth: this.DEFAULT_CURSOR_BORDER,
+      backgroundColor: this.DEFAULT_CURSOR_BG,
+      duration: this.ANIMATION_DURATION,
+      boxShadow: this.DEFAULT_CURSOR_SHADOW
     });
   }
 
-  moveTo(x: number, y: number) {
-    gsap.to(this.ball, { duration: 0.3, x, y });
+  moveTo(x: number, y: number): void {
+    gsap.to(this.ball, { duration: this.ANIMATION_DURATION, x, y });
   }
 
   scaleBall(scale: number): void {
-    gsap.to(this.ball, { scale: scale, borderWidth: 1, opacity: 0.5, duration: 0.3 });
+    gsap.to(this.ball, { 
+      scale: scale, 
+      borderWidth: this.DEFAULT_CURSOR_BORDER, 
+      opacity: this.DEFAULT_CURSOR_OPACITY, 
+      duration: this.ANIMATION_DURATION 
+    });
   }
 
   resetBall(): void {
     gsap.to(this.ball, {
       scale: 1,
-      borderWidth: 1,
-      opacity: 0.5,
-      backgroundColor: 'rgba(255, 255, 255, 0.2)',
-      width: 30,
-      height: 30,
-      duration: 0.3,
-      boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)'
+      borderWidth: this.DEFAULT_CURSOR_BORDER,
+      opacity: this.DEFAULT_CURSOR_OPACITY,
+      backgroundColor: this.DEFAULT_CURSOR_BG,
+      width: this.DEFAULT_CURSOR_SIZE,
+      height: this.DEFAULT_CURSOR_SIZE,
+      duration: this.ANIMATION_DURATION,
+      boxShadow: this.DEFAULT_CURSOR_SHADOW
     });
   }
 
-  animateText(element: HTMLElement, targetText: string) {
+  /**
+   * Animates text with a "hacker" style effect where random letters transition to the target text
+   * @param element - The HTML element containing the text to animate
+   * @param targetText - The final text to display after animation completes
+   */
+  animateText(element: HTMLElement, targetText: string): void {
     let iterations: number = 0;
     const currentText = element.innerText;
 
@@ -128,12 +146,23 @@ export class MagicCursorService {
       element.innerText = animateText;
 
       if (iterations >= maxLength) {
-        clearInterval(this.interval);
+        clearInterval(this.interval!);
         element.innerText = targetText;
       }
 
       iterations += 1 / 3;
 
     }, 25);
+  }
+
+  /**
+   * Cleanup method to remove event listeners and clear intervals
+   * Should be called when the service is no longer needed
+   */
+  destroy(): void {
+    document.removeEventListener('mousemove', this.trackMouse);
+    gsap.ticker.remove(this.followCursor);
+    clearInterval(this.interval!);
+    this.interval = null;
   }
 }
